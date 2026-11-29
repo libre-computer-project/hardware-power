@@ -616,6 +616,22 @@
     flex-direction: column;
     overflow: auto;
   }
+  /* On a phone the bar and the footer take a third of the screen, so a pane
+     scrolling between them was a 386px window onto the tree (at 390x844).
+     There the page scrolls as a whole, as the kit's document pages do: the
+     bar scrolls away (the kit's phone layout) and the footer follows the
+     tree. A frame (embed mode) keeps the pane. */
+  html:not(.lc-embed) body {
+    height: auto;
+    min-height: 100%;
+  }
+  html:not(.lc-embed) .lc-main {
+    flex: none;
+    overflow: visible;
+  }
+  html:not(.lc-embed):has(.pw-sheet-open) {
+    scroll-padding-bottom: 57vh;
+  }
   #sidebar,
   #stage {
     box-sizing: border-box;
