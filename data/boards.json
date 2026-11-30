@@ -60,7 +60,7 @@
    "vendor": "Amlogic",
    "status": "production",
    "hidden": false,
-   "rev": "V1.0C",
+   "rev": "V1.1C",
    "coverage": "model",
    "shape": "model",
    "shares_layout_with": "aml-s905d3-cc"
@@ -73,7 +73,7 @@
    "vendor": "Amlogic",
    "status": "production",
    "hidden": false,
-   "rev": "V1.0C",
+   "rev": "V1.1C",
    "coverage": "model",
    "shape": "model",
    "shares_layout_with": "aml-a311d-cc"

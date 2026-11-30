@@ -63,6 +63,20 @@
    }
   },
   {
+   "id": "r-card-3v3",
+   "name": "CARD_3V3",
+   "v": 3.3,
+   "input": null,
+   "made_by": [
+    "m-1r4"
+   ],
+   "loads": {
+    "soc": [],
+    "connectors": [],
+    "parts": []
+   }
+  },
+  {
    "id": "r-eth-avdd33",
    "name": "ETH_AVDD33",
    "v": 3.3,
@@ -217,6 +231,28 @@
    }
   },
   {
+   "id": "r-vcc-card",
+   "name": "VCC_CARD",
+   "v": null,
+   "input": null,
+   "made_by": [
+    "m-1q6"
+   ],
+   "loads": {
+    "soc": [],
+    "connectors": [
+     {
+      "refdes": "6J1",
+      "pins": [
+       "4"
+      ],
+      "header40": false
+     }
+    ],
+    "parts": []
+   }
+  },
+  {
    "id": "r-vddao-3-3v",
    "name": "VDDAO_3_3V",
    "v": 3.3,
@@ -294,7 +330,14 @@
      "AVDD18_MIPICSI",
      "AVDD18_SARADC",
      "AVDD18_USB",
-     "VDD18_AO_XTAL"
+     "VDD18_AO_XTAL",
+     "VDDIO_A",
+     "VDDIO_AO",
+     "VDDIO_BOOT",
+     "VDDIO_C",
+     "VDDIO_H",
+     "VDDIO_X",
+     "VDDIO_Z"
     ],
     "connectors": [],
     "parts": [
@@ -366,6 +409,22 @@
    }
   },
   {
+   "id": "r-vddq",
+   "name": "VDDQ",
+   "v": 1.1,
+   "input": null,
+   "made_by": [
+    "m-3r12"
+   ],
+   "loads": {
+    "soc": [],
+    "connectors": [],
+    "parts": [
+     "U4"
+    ]
+   }
+  },
+  {
    "id": "r-vddq-1v1",
    "name": "VDDQ_1V1",
    "v": 1.1,
@@ -374,14 +433,28 @@
     "m-1u11"
    ],
    "loads": {
+    "soc": [],
+    "connectors": [],
+    "parts": [
+     "U4"
+    ]
+   }
+  },
+  {
+   "id": "r-vddq-soc",
+   "name": "VDDQ_SOC",
+   "v": 1.1,
+   "input": null,
+   "made_by": [
+    "m-3r2"
+   ],
+   "loads": {
     "soc": [
      "AVDD_DDRPLL",
      "VDDQ"
     ],
     "connectors": [],
-    "parts": [
-     "U4"
-    ]
+    "parts": []
    }
   },
   {
@@ -419,6 +492,23 @@
    "in": "r-5v-in",
    "out": "r-vcc5v",
    "control": "s-1q3"
+  },
+  {
+   "id": "m-1q6",
+   "refdes": "1Q6",
+   "kind": "switch",
+   "in": "r-vddao-3-3v",
+   "out": "r-vcc-card",
+   "control": "s-1q6"
+  },
+  {
+   "id": "m-1r4",
+   "refdes": "1R4",
+   "kind": "link",
+   "in": "r-vcc-card",
+   "out": "r-card-3v3",
+   "control": null,
+   "link": "jumper"
   },
   {
    "id": "m-1u11",
@@ -472,7 +562,7 @@
    "id": "m-1u7",
    "refdes": "1U7",
    "kind": "ldo",
-   "in": "r-vddao-3-3v",
+   "in": "r-card-3v3",
    "out": "r-vddio-c",
    "control": "s-1u7"
   },
@@ -490,6 +580,24 @@
    "kind": "link",
    "in": "r-vddcpu-b",
    "out": "r-vddcpu-a",
+   "control": null,
+   "link": "jumper"
+  },
+  {
+   "id": "m-3r12",
+   "refdes": "3R12",
+   "kind": "link",
+   "in": "r-vddq-1v1",
+   "out": "r-vddq",
+   "control": null,
+   "link": "jumper"
+  },
+  {
+   "id": "m-3r2",
+   "refdes": "3R2",
+   "kind": "link",
+   "in": "r-vddq-1v1",
+   "out": "r-vddq-soc",
    "control": null,
    "link": "jumper"
   },
@@ -577,6 +685,14 @@
   },
   {
    "id": "s-1q3",
+   "role": "gate",
+   "driver": {
+    "kind": "circuit",
+    "pads": []
+   }
+  },
+  {
+   "id": "s-1q6",
    "role": "gate",
    "driver": {
     "kind": "circuit",
@@ -728,6 +844,7 @@
     "r-5v-in": "off",
     "r-avdd0v8-hdmi-pcie": "off",
     "r-avdd18-v": "off",
+    "r-card-3v3": "off",
     "r-eth-avdd33": "off",
     "r-eth-vcc33": "off",
     "r-eth-vddio": "off",
@@ -736,6 +853,7 @@
     "r-vcc1-8v": "off",
     "r-vcc3-3v": "off",
     "r-vcc5v": "off",
+    "r-vcc-card": "off",
     "r-vddao-3-3v": "off",
     "r-vddcpu-a": "off",
     "r-vddcpu-b": "off",
@@ -743,7 +861,9 @@
     "r-vddio-boot": "off",
     "r-vddio-c": "off",
     "r-vddio-x": "off",
+    "r-vddq": "off",
     "r-vddq-1v1": "off",
+    "r-vddq-soc": "off",
     "r-vdd-ee": "off"
    }
   },
@@ -754,6 +874,7 @@
     "r-5v-in": "on",
     "r-avdd0v8-hdmi-pcie": "on",
     "r-avdd18-v": "on",
+    "r-card-3v3": "on",
     "r-eth-avdd33": "on",
     "r-eth-vcc33": "on",
     "r-eth-vddio": "on",
@@ -762,6 +883,7 @@
     "r-vcc1-8v": "on",
     "r-vcc3-3v": "on",
     "r-vcc5v": "on",
+    "r-vcc-card": "on",
     "r-vddao-3-3v": "on",
     "r-vddcpu-a": "on",
     "r-vddcpu-b": "on",
@@ -769,7 +891,9 @@
     "r-vddio-boot": "on",
     "r-vddio-c": "x",
     "r-vddio-x": "on",
+    "r-vddq": "on",
     "r-vddq-1v1": "on",
+    "r-vddq-soc": "on",
     "r-vdd-ee": "on"
    }
   },
@@ -780,6 +904,7 @@
     "r-5v-in": "on",
     "r-avdd0v8-hdmi-pcie": "on",
     "r-avdd18-v": "off",
+    "r-card-3v3": "on",
     "r-eth-avdd33": "off",
     "r-eth-vcc33": "off",
     "r-eth-vddio": "off",
@@ -788,6 +913,7 @@
     "r-vcc1-8v": "off",
     "r-vcc3-3v": "off",
     "r-vcc5v": "x",
+    "r-vcc-card": "on",
     "r-vddao-3-3v": "on",
     "r-vddcpu-a": "off",
     "r-vddcpu-b": "off",
@@ -795,7 +921,9 @@
     "r-vddio-boot": "off",
     "r-vddio-c": "off",
     "r-vddio-x": "on",
+    "r-vddq": "on",
     "r-vddq-1v1": "on",
+    "r-vddq-soc": "on",
     "r-vdd-ee": "on"
    }
   }
